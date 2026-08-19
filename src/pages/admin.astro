@@ -1,0 +1,409 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout title="Admin Panel" description="Panel administrasi sistem MYCAT — kelola bank soal, akun peserta, dan laporan evaluasi.">
+
+<div class="sidebar-layout">
+
+  <aside class="sidebar">
+
+    <a href="/" class="inline-block group mb-8 px-2">
+      <img src="/logo.svg" alt="MYCAT Logo" class="h-16 w-auto object-contain transition-transform group-hover:scale-105" />
+    </a>
+
+    <div class="glass p-3 rounded-xl mb-6 flex items-center gap-3 border border-white/5">
+      <div class="w-9 h-9 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center flex-shrink-0">
+        <span class="text-blue-400 font-bold text-sm">A</span>
+      </div>
+      <div>
+        <p class="text-xs sm:text-sm font-semibold text-white">Administrator</p>
+        <p class="text-[11px] text-blue-400">admin@mycat.id</p>
+      </div>
+    </div>
+
+    <nav class="space-y-1">
+      {[
+        { icon: '📊', label: 'Overview',        id: 'overview', active: true },
+        { icon: '📝', label: 'Kelola Soal',     id: 'soal' },
+        { icon: '👥', label: 'Kelola Pengguna', id: 'users' },
+        { icon: '📈', label: 'Laporan',         id: 'reports' },
+        { icon: '⚙️', label: 'Pengaturan',      id: 'settings' },
+      ].map(item => (
+        <button
+          class={`admin-nav w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 text-left
+            ${item.active ? 'bg-blue-500/15 text-blue-400 border border-blue-500/20' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}
+          data-section={item.id}
+        >
+          <span>{item.icon}</span>
+          {item.label}
+        </button>
+      ))}
+    </nav>
+
+    <div class="mt-auto pt-4 border-t border-white/5">
+      <a href="/" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all duration-200">
+        <span>🌐</span> Lihat Portal Utama
+      </a>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-2xl font-black text-white" id="page-title">Overview</h1>
+        <p class="text-xs sm:text-sm text-slate-400">Ringkasan operasional sistem ujian MYCAT</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="badge badge-blue dot">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mr-1"></span>
+          Mode Administrator
+        </span>
+      </div>
+    </div>
+
+    <div id="section-overview">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+        {[
+          { label: 'Total Peserta Terdaftar', value: '52,840', change: '+1.2K minggu ini', icon: '👥', up: true },
+          { label: 'Total Soal Dalam Sistem',  value: '10,423', change: '+48 bulan ini',    icon: '📝', up: true },
+          { label: 'Ujian Hari Ini',           value: '3,247',  change: '+12% vs kemarin', icon: '🎯', up: true },
+          { label: 'Sesi Ujian Selesai',       value: '52,104', change: '+8.4% bulan ini', icon: '📈', up: true },
+        ].map(stat => (
+          <div class="glass-card p-5 hover-lift border border-white/5">
+            <div class="flex items-start justify-between mb-3">
+              <p class="text-xs sm:text-sm text-slate-400 font-medium">{stat.label}</p>
+              <span class="text-xl">{stat.icon}</span>
+            </div>
+            <p class="text-3xl font-black text-white mb-1">{stat.value}</p>
+            <p class={`text-xs ${stat.up ? 'text-emerald-400' : 'text-rose-400'}`}>{stat.change}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-6">
+
+        <div class="glass-card p-6 border border-white/5">
+          <div class="flex justify-between mb-5">
+            <h2 class="font-bold text-white text-base">Peserta Baru Terdaftar</h2>
+            <button class="text-xs text-blue-400 hover:text-blue-300 transition-colors">Lihat semua →</button>
+          </div>
+          <div class="space-y-3">
+            {[
+              { name: 'Ahmad Fauzi',   email: 'ahmad@email.com',   time: '2 menit lalu',  avatar: 'A' },
+              { name: 'Siti Rahayu',   email: 'siti@email.com',    time: '15 menit lalu', avatar: 'S' },
+              { name: 'Rudi Kurniawan',email: 'rudi@email.com',    time: '1 jam lalu',    avatar: 'R' },
+              { name: 'Maya Dewi',     email: 'maya@email.com',    time: '3 jam lalu',    avatar: 'M' },
+            ].map(u => (
+              <div class="flex items-center gap-3 py-2 border-b border-white/5 last:border-0">
+                <div class="w-8 h-8 rounded-full animated-gradient flex items-center justify-center text-white font-bold text-xs flex-shrink-0">
+                  {u.avatar}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs sm:text-sm font-semibold text-white truncate">{u.name}</p>
+                  <p class="text-xs text-slate-500 truncate">{u.email}</p>
+                </div>
+                <p class="text-xs text-slate-500 flex-shrink-0">{u.time}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="glass-card p-6 border border-white/5">
+          <h2 class="font-bold text-white text-base mb-5">Aksi Sistem</h2>
+          <div class="space-y-3">
+            {[
+              { label: 'Input Soal Ujian Baru', icon: '➕', color: 'blue', section: 'soal' },
+              { label: 'Export Rekap Laporan PDF', icon: '📄', color: 'green', section: 'reports' },
+              { label: 'Broadcast Pengumuman Ujian', icon: '📢', color: 'yellow', section: 'settings' },
+              { label: 'Backup Database Sistem', icon: '💾', color: 'purple', section: 'settings' },
+            ].map(action => (
+              <button
+                class={`w-full flex items-center gap-4 p-4 rounded-xl glass border border-white/5 hover:border-white/15 transition-all text-left text-xs sm:text-sm group admin-quick`}
+                data-section={action.section}
+              >
+                <span class="text-xl group-hover:scale-110 transition-transform">{action.icon}</span>
+                <span class="font-medium text-slate-300 group-hover:text-white transition-colors">{action.label}</span>
+                <span class="ml-auto text-slate-500 group-hover:text-slate-300">→</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+      <div class="glass-card p-6 border border-white/5">
+        <h2 class="font-bold text-white text-base mb-4">Status Infrastruktur Sistem</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { label: 'API Server',    status: 'online', pct: 99.9 },
+            { label: 'Database CAT',  status: 'online', pct: 100  },
+            { label: 'CDN Service',   status: 'online', pct: 99.7 },
+            { label: 'Email Notifikasi', status: 'degraded', pct: 98 },
+          ].map(s => (
+            <div class="text-center p-4 glass rounded-xl border border-white/5">
+              <div class={`w-3 h-3 rounded-full mx-auto mb-2 ${s.status === 'online' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400 animate-pulse'}`}></div>
+              <p class="text-xs font-semibold text-white mb-1">{s.label}</p>
+              <p class={`text-[11px] ${s.status === 'online' ? 'text-emerald-400' : 'text-amber-400'}`}>{s.pct}% uptime</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+
+    <div id="section-soal" class="hidden">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl font-bold text-white">Kelola Bank Soal</h2>
+        <button id="add-soal-btn" class="btn-primary px-5 py-2.5 text-xs sm:text-sm rounded-xl font-semibold">+ Tambah Soal Baru</button>
+      </div>
+
+      <div id="add-soal-form" class="glass-card p-6 mb-6 hidden border border-white/8">
+        <h3 class="font-semibold text-white mb-4">Tambah Soal Baru Ke Sistem</h3>
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-slate-400 mb-1 block">Kategori Ujian</label>
+              <select class="input-field">
+                <option>Kategori A</option><option>Kategori B</option><option>Kategori C</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-slate-400 mb-1 block">Tingkat Kesulitan</label>
+              <select class="input-field">
+                <option>Mudah</option><option>Sedang</option><option>Sulit</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 mb-1 block">Pertanyaan</label>
+            <textarea class="input-field h-24 resize-none" placeholder="Tulis pertanyaan soal di sini..."></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            {['A', 'B', 'C', 'D'].map(opt => (
+              <div>
+                <label class="text-xs text-slate-400 mb-1 block">Opsi {opt}</label>
+                <input type="text" class="input-field" placeholder={`Jawaban ${opt}`} />
+              </div>
+            ))}
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 mb-1 block">Kunci Jawaban</label>
+            <select class="input-field max-w-xs"><option>A</option><option>B</option><option>C</option><option>D</option></select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 mb-1 block">Pembahasan</label>
+            <textarea class="input-field h-20 resize-none" placeholder="Tulis penjelasan/pembahasan..."></textarea>
+          </div>
+          <div class="flex gap-3">
+            <button class="btn-primary px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold">Simpan Soal</button>
+            <button id="cancel-soal" class="btn-ghost px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">Batal</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card overflow-hidden border border-white/8">
+        <div class="px-6 py-4 border-b border-white/5 flex items-center gap-4">
+          <input type="text" placeholder="Cari soal..." class="input-field max-w-xs text-xs sm:text-sm py-2" />
+          <select class="input-field max-w-xs text-xs sm:text-sm py-2">
+            <option>Semua Kategori</option>
+            <option>Kategori A</option><option>Kategori B</option><option>Kategori C</option>
+          </select>
+        </div>
+        <table class="table-mycat">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pertanyaan</th>
+              <th>Kategori</th>
+              <th>Kesulitan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              { id: 'Q001', q: 'Pancasila sebagai pandangan hidup bangsa...', kat: 'Kategori A', lvl: 'Sedang' },
+              { id: 'Q002', q: 'Jumlah pasal UUD 1945 setelah amandemen...', kat: 'Kategori A', lvl: 'Mudah' },
+              { id: 'Q003', q: 'Jika 3x + 7 = 22, maka nilai x adalah...', kat: 'Kategori B', lvl: 'Mudah' },
+              { id: 'Q004', q: 'Sebuah mobil bergerak dengan kecepatan...', kat: 'Kategori B', lvl: 'Sedang' },
+              { id: 'Q005', q: 'Saat bekerja dalam tim, rekan kerja Anda...', kat: 'Kategori C', lvl: 'Sedang' },
+            ].map(row => (
+              <tr>
+                <td class="text-xs text-slate-500 font-mono">{row.id}</td>
+                <td class="max-w-xs">
+                  <p class="text-xs sm:text-sm text-slate-300 truncate">{row.q}</p>
+                </td>
+                <td>
+                  <span class={`badge ${row.kat === 'Kategori A' ? 'badge-blue' : row.kat === 'Kategori B' ? 'badge-purple' : 'badge-yellow'} text-xs`}>
+                    {row.kat}
+                  </span>
+                </td>
+                <td>
+                  <span class={`text-xs font-semibold ${row.lvl === 'Mudah' ? 'text-emerald-400' : row.lvl === 'Sedang' ? 'text-amber-400' : 'text-rose-400'}`}>
+                    {row.lvl}
+                  </span>
+                </td>
+                <td>
+                  <div class="flex gap-2">
+                    <button class="text-xs text-blue-400 hover:text-blue-300 transition-colors">Edit</button>
+                    <button class="text-xs text-rose-400 hover:text-rose-300 transition-colors">Hapus</button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="section-users" class="hidden">
+      <h2 class="text-xl font-bold text-white mb-6">Kelola Akun Peserta</h2>
+      <div class="glass-card overflow-hidden border border-white/8">
+        <div class="px-6 py-4 border-b border-white/5">
+          <input type="text" placeholder="Cari akun peserta..." class="input-field max-w-sm text-xs sm:text-sm py-2" />
+        </div>
+        <table class="table-mycat">
+          <thead>
+            <tr><th>Nama</th><th>Email</th><th>Skor Tertinggi</th><th>Status</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            {[
+              { name: 'Ahmad Fauzi',  email: 'ahmad@email.com',  score: 412, status: 'Aktif' },
+              { name: 'Siti Rahayu', email: 'siti@email.com',   score: 404, status: 'Aktif' },
+              { name: 'Budi Santoso', email: 'budi@email.com',  score: 393, status: 'Aktif' },
+              { name: 'Dewi Lestari', email: 'dewi@email.com',  score: 387, status: 'Nonaktif' },
+            ].map(u => (
+              <tr>
+                <td>
+                  <div class="flex items-center gap-3">
+                    <div class="w-7 h-7 rounded-full animated-gradient flex items-center justify-center">
+                      <span class="text-white font-bold text-xs">{u.name[0]}</span>
+                    </div>
+                    <span class="text-xs sm:text-sm text-white font-medium">{u.name}</span>
+                  </div>
+                </td>
+                <td class="text-xs sm:text-sm text-slate-400">{u.email}</td>
+                <td class="font-bold text-white text-xs sm:text-sm">{u.score}</td>
+                <td>
+                  <span class={`badge ${u.status === 'Aktif' ? 'badge-green' : 'badge-red'} text-xs`}>
+                    {u.status}
+                  </span>
+                </td>
+                <td>
+                  <div class="flex gap-2">
+                    <button class="text-xs text-blue-400 hover:text-blue-300">Detail</button>
+                    <button class="text-xs text-rose-400 hover:text-rose-300">Suspend</button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="section-reports" class="hidden">
+      <h2 class="text-xl font-bold text-white mb-6">Laporan & Rekapitulasi</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {[
+          { title: 'Laporan Ujian Bulanan', desc: 'Rekapitulasi lengkap seluruh sesi pengerjaan ujian bulan ini', icon: '📊' },
+          { title: 'Laporan Akun Peserta',  desc: 'Data pendaftaran peserta, statistik aktivitas, dan retensi', icon: '👥' },
+          { title: 'Laporan Analisis Soal', desc: 'Tingkat kesulitan, rasio jawaban benar/salah per soal', icon: '📝' },
+          { title: 'Laporan Evaluasi Sesi', desc: 'Analisis tingkat kelulusan rata-rata dan distribusi nilai peserta', icon: '📈' },
+        ].map(r => (
+          <div class="glass-card p-6 hover-lift cursor-pointer group border border-white/5">
+            <div class="text-3xl mb-4">{r.icon}</div>
+            <h3 class="font-bold text-white mb-2 text-base">{r.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-400 mb-4">{r.desc}</p>
+            <button class="btn-ghost py-2 px-5 rounded-xl text-xs sm:text-sm group-hover:text-white transition-colors">
+              Export Rekap PDF →
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div id="section-settings" class="hidden">
+      <h2 class="text-xl font-bold text-white mb-6">Pengaturan Sistem</h2>
+      <div class="space-y-6">
+        <div class="glass-card p-6 border border-white/5">
+          <h3 class="font-semibold text-white mb-4 text-base">Konfigurasi Durasi Ujian</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs text-slate-400 mb-1 block">Durasi Default (menit)</label>
+              <input type="number" value="90" class="input-field" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-400 mb-1 block">Max Sesi Ujian per Hari</label>
+              <input type="number" value="3" class="input-field" />
+            </div>
+          </div>
+          <button class="btn-primary mt-4 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold">Simpan Pengaturan</button>
+        </div>
+        <div class="glass-card p-6 border border-white/5">
+          <h3 class="font-semibold text-white mb-4 text-base">Maintenance Mode</h3>
+          <p class="text-xs sm:text-sm text-slate-400 mb-4">Aktifkan untuk menutup sementara akses portal bagi peserta umum saat pemeliharaan sistem.</p>
+          <div class="flex items-center gap-3">
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" id="maintenance-toggle" />
+              <div class="w-11 h-6 bg-white/10 rounded-full peer peer-checked:bg-rose-500 transition-colors"></div>
+              <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+            </label>
+            <span class="text-xs sm:text-sm text-slate-400">Mode Pemeliharaan Sistem</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const sections = ['overview', 'soal', 'users', 'reports', 'settings'];
+
+  function showSection(id) {
+    sections.forEach(s => {
+      const el = document.getElementById(`section-${s}`);
+      if (el) el.classList.toggle('hidden', s !== id);
+    });
+    document.getElementById('page-title')!.textContent = {
+      overview: 'Overview',
+      soal: 'Kelola Soal',
+      users: 'Kelola Pengguna',
+      reports: 'Laporan',
+      settings: 'Pengaturan',
+    }[id] ?? id;
+    document.querySelectorAll('.admin-nav').forEach(btn => {
+      const active = (btn as HTMLElement).dataset.section === id;
+      btn.className = `admin-nav w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 text-left ${
+        active ? 'bg-blue-500/15 text-blue-400 border border-blue-500/20' : 'text-slate-400 hover:bg-white/5 hover:text-white'
+      }`;
+    });
+  }
+
+  document.querySelectorAll('.admin-nav').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const section = (btn as HTMLElement).dataset.section!;
+      showSection(section);
+    });
+  });
+
+  document.querySelectorAll('.admin-quick').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const section = (btn as HTMLElement).dataset.section!;
+      showSection(section);
+    });
+  });
+
+  document.getElementById('add-soal-btn')?.addEventListener('click', () => {
+    document.getElementById('add-soal-form')?.classList.remove('hidden');
+  });
+  document.getElementById('cancel-soal')?.addEventListener('click', () => {
+    document.getElementById('add-soal-form')?.classList.add('hidden');
+  });
+</script>
+
+</MainLayout>

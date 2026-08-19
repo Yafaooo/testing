@@ -1,0 +1,49 @@
+---
+interface Props {
+  variant?: 'primary' | 'ghost' | 'danger' | 'success';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  fullWidth?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  fullWidth = false,
+  class: extraClass = '',
+} = Astro.props;
+
+const sizeClasses = {
+  sm: 'px-4 py-2 text-sm rounded-lg',
+  md: 'px-6 py-3 text-sm rounded-xl',
+  lg: 'px-8 py-4 text-base rounded-xl',
+};
+
+const variantClasses = {
+  primary: 'btn-primary',
+  ghost: 'btn-ghost',
+  danger: 'inline-flex items-center justify-content gap-2 bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20 font-semibold transition-all duration-200 cursor-pointer',
+  success: 'inline-flex items-center justify-content gap-2 bg-green-500/10 text-green-400 border border-green-500/30 hover:bg-green-500/20 font-semibold transition-all duration-200 cursor-pointer',
+};
+
+const classes = [
+  variantClasses[variant],
+  sizeClasses[size],
+  fullWidth ? 'w-full' : '',
+  extraClass,
+].join(' ');
+---
+
+{href ? (
+  <a href={href} class={classes}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes}>
+    <slot />
+  </button>
+)}

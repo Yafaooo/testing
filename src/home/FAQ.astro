@@ -1,0 +1,85 @@
+<section class="section-pad" id="faq">
+  <div class="container-max max-w-3xl">
+
+    <div class="text-center mb-12 reveal">
+      <div class="badge badge-red mb-3">📘 Panduan &amp; Informasi</div>
+      <h2 class="text-3xl lg:text-4xl font-extrabold mb-3 text-white">
+        Petunjuk Pengerjaan &amp; <span class="gradient-text">Pertanyaan Umum</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base">
+        Informasi seputar penggunaan sistem simulasi ujian CAT dan mekanisme pengerjaan soal.
+      </p>
+    </div>
+
+    <div class="space-y-3.5" id="faq-list">
+
+      {[
+        {
+          q: "Bagaimana cara memulai simulasi ujian CAT di portal ini?",
+          a: "Peserta dapat menekan tombol 'Masuk Portal Ujian', lalu memilih paket kategori simulasi yang ingin dikerjakan di dalam portal peserta. Timer pengerjaan akan otomatis berjalan saat sesi ujian dikonfirmasi."
+        },
+        {
+          q: "Apakah durasi waktu dan akumulasi nilai dihitung otomatis oleh sistem?",
+          a: "Ya. Sistem CAT dilengkapi dengan timer countdown otomatis yang menghitung sisa waktu pengerjaan serta mengkalkulasi skor akhir secara akurat begitu ujian dikumpulkan atau waktu habis."
+        },
+        {
+          q: "Bagaimana jika koneksi terputus saat sesi ujian berlangsung?",
+          a: "Sistem menyimpan progres jawaban peserta secara lokal di perangkat. Jika terjadi kendala koneksi, jawaban yang telah diisi tetap tersimpan dan timer dapat dilanjutkan setelah koneksi kembali terhubung."
+        },
+        {
+          q: "Dimana peserta dapat melihat pembahasan dan analisis jawaban?",
+          a: "Setelah menekan tombol 'Selesai & Kumpulkan', sistem akan secara otomatis mengarahkan peserta ke halaman Pembahasan yang menampilkan skor per kategori, kunci jawaban, dan penjelasan detail setiap nomor."
+        },
+        {
+          q: "Apakah sistem mendukung berbagai jenis kategori dan bidang ujian?",
+          a: "Tentu. Sistem MYCAT mendukung pengelompokan soal berbasis kategori (Kemampuan Teknis, Pengetahuan Umum, Logika Analitik, dsb.) dengan bobot dan passing grade yang dapat disesuaikan."
+        },
+        {
+          q: "Bagaimana sistem menentukan akumulasi skor dan peringkat peserta?",
+          a: "Peringkat dihitung berdasarkan total skor yang diperoleh peserta dalam sesi simulasi. Data rekapitulasi diperbarui secara otomatis dan dapat dipantau di halaman 'Hasil & Ranking'."
+        },
+      ].map((item, i) => (
+        <div class="glass-card overflow-hidden faq-item reveal border border-white/5" style={`--delay: ${i * 0.05}s`}>
+          <button
+            class="w-full flex items-center justify-between p-5 text-left group faq-btn"
+            aria-expanded="false"
+          >
+            <span class="font-semibold text-white pr-4 text-sm sm:text-base">{item.q}</span>
+            <span class="text-rose-400 flex-shrink-0 transition-transform duration-300 faq-icon">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-answer overflow-hidden max-h-0 transition-all duration-300">
+            <p class="px-5 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-3">{item.a}</p>
+          </div>
+        </div>
+      ))}
+
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item')!;
+      const answer = item.querySelector('.faq-answer') as HTMLElement;
+      const icon = item.querySelector('.faq-icon') as HTMLElement;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      document.querySelectorAll('.faq-item').forEach(el => {
+        (el.querySelector('.faq-answer') as HTMLElement).style.maxHeight = '0';
+        el.querySelector('.faq-btn')?.setAttribute('aria-expanded', 'false');
+        (el.querySelector('.faq-icon') as HTMLElement).style.transform = '';
+      });
+
+      if (!isOpen) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded', 'true');
+        icon.style.transform = 'rotate(180deg)';
+      }
+    });
+  });
+</script>

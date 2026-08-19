@@ -1,0 +1,27 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+import Hero from "../home/Hero.astro";
+import Features from "../home/Features.astro";
+import Stats from "../home/Stats.astro";
+import Preview from "../home/Preview.astro";
+import FAQ from "../home/FAQ.astro";
+import CTA from "../home/CTA.astro";
+---
+
+<MainLayout
+  title="Beranda"
+  description="Portal Sistem Simulasi Ujian Computer Assisted Test (CAT) terintegrasi untuk evaluasi kemampuan dan pengerjaan soal secara real-time."
+>
+  <Navbar />
+  <main>
+    <Hero />
+    <Features />
+    <Stats />
+    <Preview />
+    <FAQ />
+    <CTA />
+  </main>
+  <Footer />
+</MainLayout>

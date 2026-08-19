@@ -1,0 +1,134 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+---
+
+<MainLayout title="Informasi Simulasi Ujian" description="Portal Informasi Sistem Simulasi Ujian CAT — Panduan & Alur Pengerjaan.">
+
+<Navbar />
+
+<div class="min-h-screen pt-28 pb-20">
+  <div class="container-max max-w-5xl">
+
+    <div class="text-center mb-12 animate-fade-in-up">
+      <div class="flex items-center justify-center gap-5 mb-5">
+        <img src="/bkn.svg" alt="BKN" class="h-11 sm:h-14 w-auto object-contain" title="BKN CAT" />
+        <div class="bg-white px-3.5 py-2 rounded-xl shadow-md flex items-center justify-center" title="HUT RI ke-81">
+          <img src="/hut.svg" alt="HUT RI" class="h-9 sm:h-11 w-auto object-contain" />
+        </div>
+      </div>
+      <h1 class="text-3xl lg:text-4xl font-extrabold mb-3 text-white">
+        Panduan Sistem <span class="gradient-text">Simulasi Ujian CAT</span>
+      </h1>
+      <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Pelajari mekanisme pengerjaan, standar nilai passing grade, dan alur simulasi sebelum masuk ke portal pengerjaan ujian.
+      </p>
+    </div>
+
+    <div class="glass-card p-6 sm:p-10 mb-8 border border-white/10 relative overflow-hidden">
+      
+      <div class="absolute inset-0 bg-radial-red opacity-15 pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-8">
+        
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-400 text-xs flex items-center justify-center font-extrabold border border-rose-500/30">1</span>
+            Alur Pelaksanaan Simulasi
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="glass p-4 rounded-xl border border-white/5">
+              <span class="text-xl mb-2 block">🔑</span>
+              <h3 class="text-sm font-semibold text-white mb-1">1. Masuk / Registrasi</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">Gunakan kredensial akun peserta untuk mengakses portal ujian.</p>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/5">
+              <span class="text-xl mb-2 block">🎯</span>
+              <h3 class="text-sm font-semibold text-white mb-1">2. Pilih Kategori Ujian</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">Pilih paket ujian simulasi yang ingin dikerjakan di dalam portal.</p>
+            </div>
+            <div class="glass p-4 rounded-xl border border-white/5">
+              <span class="text-xl mb-2 block">⏱️</span>
+              <h3 class="text-sm font-semibold text-white mb-1">3. Kerjakan & Evaluation</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">Timer berjalan otomatis dan hasil/pembahasan akan tampil di akhir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-white/5">
+          <h2 class="text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-400 text-xs flex items-center justify-center font-extrabold border border-rose-500/30">2</span>
+            Standar Kategori &amp; Passing Grade
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-white/5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-rose-400">Kategori A</span>
+                <span class="text-[11px] text-slate-400">30 Soal · 25 Menit</span>
+              </div>
+              <p class="text-xs font-medium text-white mb-1">Pengetahuan Umum &amp; Wawasan</p>
+              <p class="text-[11px] text-slate-400">Standar Minimum Skor: <strong class="text-white">≥ 65</strong></p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-white/5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-amber-400">Kategori B</span>
+                <span class="text-[11px] text-slate-400">35 Soal · 30 Menit</span>
+              </div>
+              <p class="text-xs font-medium text-white mb-1">Intelejensi &amp; Penalaran Analitis</p>
+              <p class="text-[11px] text-slate-400">Standar Minimum Skor: <strong class="text-white">≥ 80</strong></p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-white/5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold text-emerald-400">Kategori C</span>
+                <span class="text-[11px] text-slate-400">45 Soal · 40 Menit</span>
+              </div>
+              <p class="text-xs font-medium text-white mb-1">Karakteristik Kompetensi</p>
+              <p class="text-[11px] text-slate-400">Standar Minimum Skor: <strong class="text-white">≥ 166</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-white/5">
+          <h2 class="text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-400 text-xs flex items-center justify-center font-extrabold border border-rose-500/30">3</span>
+            Ketentuan Teknis Pengerjaan
+          </h2>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+            <li class="flex items-start gap-2.5">
+              <span class="text-rose-400 font-bold">•</span>
+              <span>Waktu hitung mundur dihitung otomatis begitu sesi pengerjaan dimulai.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-rose-400 font-bold">•</span>
+              <span>Progres jawaban tersimpan secara otomatis selama sesi berlangsung.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-rose-400 font-bold">•</span>
+              <span>Pemilihan kategori simulasi dilakukan saat Anda menekan tombol mulai di portal ujian.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold text-white">Sudah siap memulai ujian?</p>
+          <p class="text-xs text-slate-400">Masuk ke portal peserta untuk memilih kategori dan memulai timer.</p>
+        </div>
+        <a href="/login" class="btn-primary px-6 py-3 rounded-xl font-bold text-sm shadow-lg whitespace-nowrap">
+          Masuk Portal Ujian Sekarang →
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<Footer />
+
+</MainLayout>

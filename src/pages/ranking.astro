@@ -1,0 +1,173 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Navbar from "../components/layout/Navbar.astro";
+import Footer from "../components/layout/Footer.astro";
+
+const leaderboard = [
+  { rank: 1,  name: "Ahmad Fauzi",     kota: "Jakarta",   twk: 95, tiu: 100, tkp: 217, total: 412, badge: "🥇" },
+  { rank: 2,  name: "Siti Rahayu",     kota: "Surabaya",  twk: 90, tiu: 95,  tkp: 219, total: 404, badge: "🥈" },
+  { rank: 3,  name: "Budi Santoso",    kota: "Bandung",   twk: 90, tiu: 90,  tkp: 213, total: 393, badge: "🥉" },
+  { rank: 4,  name: "Dewi Lestari",    kota: "Medan",     twk: 85, tiu: 95,  tkp: 207, total: 387, badge: "" },
+  { rank: 5,  name: "Rizki Pratama",   kota: "Makassar",  twk: 85, tiu: 90,  tkp: 210, total: 385, badge: "" },
+  { rank: 6,  name: "Nurul Hidayah",   kota: "Yogyakarta",twk: 80, tiu: 100, tkp: 201, total: 381, badge: "" },
+  { rank: 7,  name: "Fajar Setiawan",  kota: "Semarang",  twk: 90, tiu: 80,  tkp: 207, total: 377, badge: "" },
+  { rank: 8,  name: "Rina Melati",     kota: "Denpasar",  twk: 85, tiu: 85,  tkp: 204, total: 374, badge: "" },
+  { rank: 9,  name: "Arif Budiman",    kota: "Palembang", twk: 80, tiu: 90,  tkp: 201, total: 371, badge: "" },
+  { rank: 10, name: "Yuni Astuti",     kota: "Balikpapan",twk: 85, tiu: 85,  tkp: 198, total: 368, badge: "" },
+];
+---
+
+<MainLayout title="Hasil & Ranking" description="Papan peringkat & rekapitulasi nilai hasil simulasi ujian peserta.">
+
+<Navbar />
+
+<div class="min-h-screen pt-28 pb-20">
+  <div class="container-max">
+
+    <div class="text-center mb-12 animate-fade-in-up">
+      <div class="badge badge-red mb-3">🏆 Papan Peringkat Peserta</div>
+      <h1 class="text-3xl lg:text-4xl font-extrabold mb-3 text-white">
+        Hasil &amp; Ranking <span class="gradient-text">Peserta Ujian</span>
+      </h1>
+      <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">
+        Rekapitulasi akumulasi nilai ujian simulasi tertinggi peserta secara transparan.
+      </p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row items-end justify-center gap-4 mb-12">
+
+      <div class="order-2 lg:order-1 glass-card p-6 text-center w-full lg:w-56 hover-lift border border-white/5">
+        <div class="text-3xl mb-2">🥈</div>
+        <div class="w-14 h-14 rounded-full animated-gradient mx-auto flex items-center justify-center mb-3">
+          <span class="text-white font-black text-lg">S</span>
+        </div>
+        <p class="font-bold text-white text-sm">{leaderboard[1].name}</p>
+        <p class="text-xs text-slate-400 mb-3">{leaderboard[1].kota}</p>
+        <p class="text-3xl font-black text-slate-300">{leaderboard[1].total}</p>
+        <p class="text-xs text-slate-500">Nilai Akhir</p>
+      </div>
+
+      <div class="order-1 lg:order-2 glass-card p-8 text-center w-full lg:w-64 hover-lift ring-1 ring-yellow-500/30 border border-yellow-500/20">
+        <div class="text-4xl mb-2">🥇</div>
+        <div class="w-16 h-16 rounded-full animated-gradient mx-auto flex items-center justify-center mb-3 shadow-lg">
+          <span class="text-white font-black text-xl">A</span>
+        </div>
+        <p class="font-bold text-white text-base">{leaderboard[0].name}</p>
+        <p class="text-xs text-slate-400 mb-3">{leaderboard[0].kota}</p>
+        <p class="text-4xl font-black gradient-text">{leaderboard[0].total}</p>
+        <p class="text-xs text-slate-500">Nilai Akhir</p>
+        <div class="mt-3 badge badge-yellow mx-auto">Peringkat 1</div>
+      </div>
+
+      <div class="order-3 glass-card p-6 text-center w-full lg:w-56 hover-lift border border-white/5">
+        <div class="text-3xl mb-2">🥉</div>
+        <div class="w-14 h-14 rounded-full animated-gradient mx-auto flex items-center justify-center mb-3">
+          <span class="text-white font-black text-lg">B</span>
+        </div>
+        <p class="font-bold text-white text-sm">{leaderboard[2].name}</p>
+        <p class="text-xs text-slate-400 mb-3">{leaderboard[2].kota}</p>
+        <p class="text-3xl font-black text-amber-500">{leaderboard[2].total}</p>
+        <p class="text-xs text-slate-500">Nilai Akhir</p>
+      </div>
+
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-4 mb-6">
+      <input
+        type="text"
+        id="search-ranking"
+        placeholder="🔍 Cari nama peserta..."
+        class="input-field flex-1 max-w-xs text-sm"
+      />
+      <div class="flex gap-2">
+        {['Semua', 'Ujian Komprehensif', 'Kategori A', 'Kategori B', 'Kategori C'].map((f, i) => (
+          <button
+            class={`filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all border ${i === 0 ? 'bg-blue-500/15 text-blue-400 border-blue-500/30' : 'glass border-white/5 text-slate-400 hover:text-white'}`}
+            data-filter={f}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="glass-card overflow-hidden border border-white/8">
+      <table class="table-mycat">
+        <thead>
+          <tr>
+            <th class="w-16">Rank</th>
+            <th>Peserta Ujian</th>
+            <th class="text-right hidden sm:table-cell">Kategori A</th>
+            <th class="text-right hidden sm:table-cell">Kategori B</th>
+            <th class="text-right hidden sm:table-cell">Kategori C</th>
+            <th class="text-right">Total Nilai</th>
+          </tr>
+        </thead>
+        <tbody id="ranking-table">
+          {leaderboard.map(p => (
+            <tr class="ranking-row">
+              <td>
+                <div class="flex items-center gap-2">
+                  {p.badge ? (
+                    <span class="text-xl">{p.badge}</span>
+                  ) : (
+                    <span class="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center text-xs text-slate-400 font-bold">
+                      {p.rank}
+                    </span>
+                  )}
+                </div>
+              </td>
+              <td>
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full animated-gradient flex items-center justify-center flex-shrink-0">
+                    <span class="text-white font-bold text-xs">{p.name[0]}</span>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-white text-sm">{p.name}</p>
+                    <p class="text-xs text-slate-400">{p.kota}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="text-right hidden sm:table-cell">
+                <span class="text-slate-300 font-semibold">{p.twk}</span>
+              </td>
+              <td class="text-right hidden sm:table-cell">
+                <span class="text-slate-300 font-semibold">{p.tiu}</span>
+              </td>
+              <td class="text-right hidden sm:table-cell">
+                <span class="text-slate-300 font-semibold">{p.tkp}</span>
+              </td>
+              <td class="text-right">
+                <span class={`text-base font-black ${p.rank <= 3 ? 'gradient-text' : 'text-white'}`}>{p.total}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<Footer />
+
+<script>
+  document.getElementById('search-ranking')?.addEventListener('input', (e) => {
+    const val = (e.target as HTMLInputElement).value.toLowerCase();
+    document.querySelectorAll('.ranking-row').forEach(row => {
+      const name = row.querySelector('p.font-semibold')?.textContent?.toLowerCase() ?? '';
+      (row as HTMLElement).style.display = name.includes(val) ? '' : 'none';
+    });
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all border glass border-white/5 text-slate-400 hover:text-white';
+      });
+      btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all border bg-blue-500/15 text-blue-400 border-blue-500/30';
+    });
+  });
+</script>
+
+</MainLayout>

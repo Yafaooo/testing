@@ -1,0 +1,198 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { MOCK_QUESTIONS } from "../services/api";
+
+const defaultQuestions = MOCK_QUESTIONS;
+---
+
+<MainLayout title="Pembahasan Ujian" description="Review hasil penilaian dan pembahasan lengkap setiap nomor soal simulasi ujian CAT.">
+
+<div class="min-h-screen pt-8 pb-20">
+  <div class="max-w-5xl mx-auto px-4 lg:px-6">
+
+    <div class="glass-card p-6 lg:p-8 mb-8 animate-fade-in-up border border-white/8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <img src="/logo.svg" alt="MYCAT Logo" class="h-11 w-auto object-contain" />
+            <span class="badge badge-blue">📋 Pembahasan & Hasil Ujian</span>
+          </div>
+          <h1 class="text-2xl lg:text-3xl font-black text-white mb-1">Sesi Ujian Simulasi CAT</h1>
+          <p class="text-xs sm:text-sm text-slate-400" id="completed-time">Sesi Ujian Selesai</p>
+        </div>
+
+        <div class="flex gap-6">
+          <div class="text-center">
+            <p class="text-3xl lg:text-4xl font-black gradient-text" id="score-display">0</p>
+            <p class="text-xs text-slate-400 mt-1">Total Nilai</p>
+          </div>
+          <div class="w-px bg-white/10"></div>
+          <div class="text-center">
+            <p class="text-3xl lg:text-4xl font-black text-emerald-400" id="correct-display">0</p>
+            <p class="text-xs text-slate-400 mt-1">Benar</p>
+          </div>
+          <div class="w-px bg-white/10"></div>
+          <div class="text-center">
+            <p class="text-3xl lg:text-4xl font-black text-rose-400" id="wrong-display">0</p>
+            <p class="text-xs text-slate-400 mt-1">Salah</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/5">
+        {[
+          { label: 'Kategori A', id: 'score-kat-a', passing: 65, color: '#3b82f6' },
+          { label: 'Kategori B', id: 'score-kat-b', passing: 80, color: '#8b5cf6' },
+          { label: 'Kategori C', id: 'score-kat-c', passing: 166, color: '#10b981' },
+        ].map(c => (
+          <div>
+            <div class="flex justify-between mb-1.5">
+              <span class="text-xs sm:text-sm font-semibold text-white">{c.label}</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-300" id={`${c.id}-val`}>
+                0/100
+              </span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-bar-fill" id={`${c.id}-bar`} style={`width:0%; background:${c.color}`}></div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1" id={`${c.id}-status`}>
+              Minimum standar: {c.passing}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap gap-3 mt-6">
+        <a href="/simulasi" class="btn-primary px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+          🔄 Ulangi Simulasi Ujian
+        </a>
+        <a href="/ranking" class="btn-ghost px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+          🏆 Lihat Peringkat
+        </a>
+        <a href="/dashboard" class="btn-ghost px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+          📊 Dashboard Peserta
+        </a>
+      </div>
+
+    </div>
+
+    <div class="space-y-4" id="pembahasan-list">
+    </div>
+
+  </div>
+</div>
+
+<script define:vars={{ defaultQuestions }}>
+  const rawAnswers = sessionStorage.getItem('examAnswers');
+  const rawData    = sessionStorage.getItem('examData');
+
+  const questions = rawData ? JSON.parse(rawData) : defaultQuestions;
+  const answers   = rawAnswers ? JSON.parse(rawAnswers) : new Array(questions.length).fill(null);
+
+  const container = document.getElementById('pembahasan-list');
+  const completedTime = document.getElementById('completed-time');
+  if (completedTime) {
+    completedTime.textContent = `Selesai pada ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })} WIB`;
+  }
+
+  let correct = 0, wrong = 0, skipped = 0;
+  let scoreA = 0, scoreB = 0, scoreC = 0;
+
+  if (container) {
+    container.innerHTML = '';
+    questions.forEach((s, idx) => {
+      const userAns = answers[idx];
+      const isCorrect = userAns === s.jawaban;
+      const isSkipped = userAns === null || userAns === undefined;
+
+      if (isCorrect) {
+        correct++;
+        if (s.kategori === 'Kategori A') scoreA += 35;
+        if (s.kategori === 'Kategori B') scoreB += 25;
+        if (s.kategori === 'Kategori C') scoreC += 45;
+      } else if (!isSkipped) {
+        wrong++;
+      } else {
+        skipped++;
+      }
+
+      const card = document.createElement('div');
+      card.className = `glass-card p-6 reveal border-l-4 ${isCorrect ? 'border-l-emerald-500' : isSkipped ? 'border-l-amber-500' : 'border-l-rose-500'} border-white/5`;
+
+      const katColor = s.kategori === 'Kategori A' ? 'blue' : s.kategori === 'Kategori B' ? 'purple' : 'yellow';
+
+      card.innerHTML = `
+        <div class="flex items-start justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <span class="badge badge-${katColor}">${s.kategori}</span>
+            <span class="text-xs sm:text-sm text-slate-400">Soal Nomor ${idx + 1}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            ${isSkipped
+              ? `<span class="badge badge-yellow"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 mr-1"></span>Dilewati</span>`
+              : isCorrect
+                ? `<span class="badge badge-green"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1"></span>Benar</span>`
+                : `<span class="badge badge-red"><span class="w-1.5 h-1.5 rounded-full bg-rose-400 mr-1"></span>Salah</span>`}
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-5 font-normal">${s.soal}</p>
+
+        <div class="space-y-2 mb-5">
+          ${s.opsi.map((opt, i) => `
+            <div class="flex items-start gap-3 p-3.5 rounded-xl text-xs sm:text-sm border
+              ${i === s.jawaban && i === userAns ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 font-medium' :
+                i === s.jawaban ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300 font-medium' :
+                i === userAns ? 'bg-rose-500/10 border-rose-500/30 text-rose-300' :
+                'bg-white/2 border-white/5 text-slate-400'}">
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5
+                ${i === s.jawaban ? 'bg-emerald-500 text-white shadow-md' : i === userAns ? 'bg-rose-500 text-white' : 'bg-white/5 text-slate-600'}">
+                ${String.fromCharCode(65 + i)}
+              </span>
+              <span class="pt-0.5">${opt}</span>
+              ${i === s.jawaban ? '<span class="ml-auto text-emerald-400 text-xs font-semibold flex-shrink-0">✓ Kunci Jawaban</span>' : ''}
+              ${i === userAns && i !== s.jawaban ? '<span class="ml-auto text-rose-400 text-xs font-semibold flex-shrink-0">✗ Jawaban Anda</span>' : ''}
+            </div>`).join('')}
+        </div>
+
+        <div class="bg-blue-500/8 border border-blue-500/20 rounded-xl p-4">
+          <p class="text-xs font-bold text-blue-400 mb-1.5">💡 Pembahasan & Kunci Jawaban:</p>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">${s.pembahasan}</p>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  const totalScore = scoreA + scoreB + scoreC;
+  const scoreDisp   = document.getElementById('score-display');
+  const correctDisp = document.getElementById('correct-display');
+  const wrongDisp   = document.getElementById('wrong-display');
+
+  if (scoreDisp)   scoreDisp.textContent   = totalScore;
+  if (correctDisp) correctDisp.textContent = correct;
+  if (wrongDisp)   wrongDisp.textContent   = wrong;
+
+  const katAVal = document.getElementById('score-kat-a-val');
+  const katABar = document.getElementById('score-kat-a-bar');
+  if (katAVal) katAVal.textContent = `${scoreA}/105`;
+  if (katABar) katABar.style.width = `${Math.min(100, Math.round((scoreA / 105) * 100))}%`;
+
+  const katBVal = document.getElementById('score-kat-b-val');
+  const katBBar = document.getElementById('score-kat-b-bar');
+  if (katBVal) katBVal.textContent = `${scoreB}/100`;
+  if (katBBar) katBBar.style.width = `${Math.min(100, Math.round((scoreB / 100) * 100))}%`;
+
+  const katCVal = document.getElementById('score-kat-c-val');
+  const katCBar = document.getElementById('score-kat-c-bar');
+  if (katCVal) katCVal.textContent = `${scoreC}/135`;
+  if (katCBar) katCBar.style.width = `${Math.min(100, Math.round((scoreC / 135) * 100))}%`;
+
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }, 50);
+</script>
+
+</MainLayout>

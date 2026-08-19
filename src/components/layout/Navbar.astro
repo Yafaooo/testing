@@ -1,0 +1,119 @@
+---
+---
+
+<header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="navbar">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-1.5 sm:py-2">
+
+    <div class="flex items-center gap-4">
+      <a href="/" class="flex items-center group">
+        <img src="/logo.svg" alt="MYCAT Logo" class="h-[76px] sm:h-[92px] w-auto object-contain transition-transform group-hover:scale-105" />
+      </a>
+      <div class="hidden sm:block w-px h-8 bg-white/10 mx-1"></div>
+      <a href="/" class="hidden sm:flex items-center group" title="BKN CAT">
+        <img src="/bkn.svg" alt="Logo BKN" class="h-11 sm:h-[52px] w-auto object-contain transition-transform group-hover:scale-105" />
+      </a>
+    </div>
+
+    <div class="hidden md:flex items-center gap-8">
+      <a href="/" class="nav-link text-sm font-semibold text-slate-300 hover:text-white transition-colors relative py-1 group">
+        Beranda
+        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-red-500 group-hover:w-full transition-all duration-300 rounded"></span>
+      </a>
+      <a href="/simulasi" class="nav-link text-sm font-semibold text-slate-300 hover:text-white transition-colors relative py-1 group">
+        Simulasi Ujian
+        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-red-500 group-hover:w-full transition-all duration-300 rounded"></span>
+      </a>
+      <a href="/ranking" class="nav-link text-sm font-semibold text-slate-300 hover:text-white transition-colors relative py-1 group">
+        Hasil &amp; Ranking
+        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-red-500 group-hover:w-full transition-all duration-300 rounded"></span>
+      </a>
+      <a href="/#faq" class="nav-link text-sm font-semibold text-slate-300 hover:text-white transition-colors relative py-1 group">
+        Panduan
+        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-red-500 group-hover:w-full transition-all duration-300 rounded"></span>
+      </a>
+    </div>
+
+    <div class="hidden md:flex items-center gap-3">
+      <a href="/login" class="btn-ghost text-sm px-5 py-2.5 rounded-xl font-semibold">
+        Masuk Sistem
+      </a>
+      <a href="/simulasi" class="btn-primary text-sm px-5 py-2.5 rounded-xl font-semibold">
+        Mulai Ujian
+      </a>
+    </div>
+
+    <button
+      class="md:hidden flex flex-col gap-1.5 p-2 rounded-xl hover:bg-white/5 transition-colors"
+      id="menu-btn"
+      aria-label="Toggle menu"
+    >
+      <span class="w-5 h-0.5 bg-white transition-all duration-300" id="bar1"></span>
+      <span class="w-5 h-0.5 bg-white transition-all duration-300" id="bar2"></span>
+      <span class="w-4 h-0.5 bg-white transition-all duration-300" id="bar3"></span>
+    </button>
+
+  </nav>
+
+  <div
+    class="md:hidden overflow-hidden transition-all duration-300 max-h-0"
+    id="mobile-menu"
+  >
+    <div class="glass border-t border-white/5 px-6 py-4 flex flex-col gap-2">
+      <a href="/"        class="px-4 py-3 rounded-xl hover:bg-white/5 text-sm font-semibold transition-colors">Beranda</a>
+      <a href="/simulasi" class="px-4 py-3 rounded-xl hover:bg-white/5 text-sm font-semibold transition-colors">Simulasi Ujian</a>
+      <a href="/ranking"  class="px-4 py-3 rounded-xl hover:bg-white/5 text-sm font-semibold transition-colors">Hasil & Ranking</a>
+      <a href="/#faq"      class="px-4 py-3 rounded-xl hover:bg-white/5 text-sm font-semibold transition-colors">Panduan</a>
+      <div class="flex gap-3 pt-2 border-t border-white/5 mt-2">
+        <a href="/login"    class="btn-ghost flex-1 text-center text-sm py-2.5 rounded-xl font-semibold">Masuk Sistem</a>
+        <a href="/simulasi" class="btn-primary flex-1 text-center text-sm py-2.5 rounded-xl font-semibold">Mulai Ujian</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  #navbar {
+    background: transparent;
+  }
+  #navbar.scrolled {
+    background: rgba(10, 5, 5, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(220,38,38,0.15);
+  }
+</style>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      navbar?.classList.add('scrolled');
+    } else {
+      navbar?.classList.remove('scrolled');
+    }
+  });
+
+  const menuBtn  = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+  let menuOpen = false;
+
+  menuBtn?.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+      mobileMenu!.style.maxHeight = mobileMenu!.scrollHeight + 'px';
+      bar1!.style.transform = 'rotate(45deg) translateY(8px)';
+      bar2!.style.opacity   = '0';
+      bar3!.style.transform = 'rotate(-45deg) translateY(-8px)';
+      bar3!.style.width     = '1.25rem';
+    } else {
+      mobileMenu!.style.maxHeight = '0';
+      bar1!.style.transform = '';
+      bar2!.style.opacity   = '1';
+      bar3!.style.transform = '';
+      bar3!.style.width     = '1rem';
+    }
+  });
+</script>

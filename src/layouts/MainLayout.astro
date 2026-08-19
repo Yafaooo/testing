@@ -1,0 +1,54 @@
+---
+import "../styles/global.css";
+import "../styles/animation.css";
+
+interface Props {
+    title?: string;
+    description?: string;
+    noNav?: boolean;
+}
+
+const {
+    title = "MYCAT",
+    description = "Platform simulasi CAT modern — belajar lebih pintar, lebih cepat, dan lebih efektif untuk persiapan ujian CPNS & BUMN.",
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#020617" />
+
+    <meta property="og:title" content={title + " | MYCAT"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title} | MYCAT</title>
+</head>
+
+<body class="bg-grid">
+    <slot />
+
+    <script>
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((e) => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add("visible");
+                        observer.unobserve(e.target);
+                    }
+                });
+            },
+            { threshold: 0.12 }
+        );
+        document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    </script>
+</body>
+
+</html>

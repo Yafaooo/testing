@@ -1,0 +1,25 @@
+---
+interface Props {
+  hover?: boolean;
+  glow?: boolean;
+  class?: string;
+  padding?: string;
+}
+
+const {
+  hover = true,
+  glow = false,
+  class: extraClass = '',
+  padding = 'p-6',
+} = Astro.props;
+---
+
+<div class={[
+  'glass-card',
+  padding,
+  hover ? 'hover-lift cursor-default' : '',
+  glow ? 'animate-pulse-glow' : '',
+  extraClass,
+].join(' ')}>
+  <slot />
+</div>

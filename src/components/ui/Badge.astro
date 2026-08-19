@@ -1,0 +1,27 @@
+---
+interface Props {
+  color?: 'blue' | 'green' | 'red' | 'yellow' | 'purple';
+  dot?: boolean;
+  class?: string;
+}
+
+const {
+  color = 'blue',
+  dot = false,
+  class: extraClass = '',
+} = Astro.props;
+---
+
+<span class={`badge badge-${color} ${extraClass}`}>
+  {dot && (
+    <span class={[
+      'w-1.5 h-1.5 rounded-full',
+      color === 'blue'   ? 'bg-blue-400' :
+      color === 'green'  ? 'bg-green-400' :
+      color === 'red'    ? 'bg-red-400' :
+      color === 'yellow' ? 'bg-yellow-400' :
+      'bg-purple-400',
+    ].join(' ')}></span>
+  )}
+  <slot />
+</span>
